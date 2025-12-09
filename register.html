@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - Bibliothèque</title>
+    <link rel="stylesheet" href="styles/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Styles spécifiques à la page d'inscription */
+        .password-container {
+            position: relative;
+        }
+        
+        .toggle-password {
+            position: absolute;
+            right: 10px;
+            top: 35px;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .password-strength {
+            height: 5px;
+            background: #eee;
+            margin-top: 8px;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            background: #e74c3c;
+            transition: width 0.3s, background 0.3s;
+        }
+        
+        .strength-text {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 5px;
+            display: block;
+        }
+        
+        .password-match {
+            font-size: 0.8rem;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .password-match.valid {
+            color: #27ae60;
+            display: block;
+        }
+        
+        .password-match.invalid {
+            color: #e74c3c;
+            display: block;
+        }
+        
+        .checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 15px 0;
+            cursor: pointer;
+        }
+        
+        .checkbox input {
+            width: auto;
+            margin: 0;
+        }
+        
+        .checkbox span {
+            font-size: 0.9rem;
+        }
+        
+        .terms-link {
+            color: #3498db;
+            text-decoration: none;
+        }
+        
+        .terms-link:hover {
+            text-decoration: underline;
+        }
+        
+        .requirements {
+            background: #f8f9fa;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+        
+        .requirements ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        
+        .requirements li {
+            margin: 5px 0;
+            color: #666;
+        }
+        
+        .requirements .valid {
+            color: #27ae60;
+        }
+        
+        .requirements .invalid {
+            color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-title">
+                <h2><i class="fas fa-user-plus"></i> Créer un compte</h2>
+                <p>Rejoignez notre bibliothèque numérique</p>
+            </div>
+
+            <!-- Exigences du mot de passe -->
+            <div class="requirements">
+                <p><strong>Exigences du mot de passe :</strong></p>
+                <ul>
+                    <li id="req-length" class="invalid">Au moins 6 caractères</li>
+                    <li id="req-uppercase" class="invalid">Une lettre majuscule</li>
+                    <li id="req-number" class="invalid">Un chiffre</li>
+                </ul>
+            </div>
+
+            <form id="registerForm" class="auth-form">
+                <!-- Nom complet -->
+                <div class="form-group">
+                    <label for="nom">
+                        <i class="fas fa-user"></i> Nom complet
+                    </label>
+                    <input type="text" id="nom" placeholder="Ex: Jean Dupont" required>
+                    <small style="color: #666; font-size: 0.8rem;">Votre nom tel qu'il apparaîtra sur votre compte</small>
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label for="email">
+                        <i class="fas fa-envelope"></i> Adresse email
+                    </label>
+                    <input type="email" id="email" placeholder="vous@exemple.com" required>
+                    <small style="color: #666; font-size: 0.8rem;">Nous ne partagerons jamais votre email</small>
+                </div>
+
+                <!-- Numéro étudiant (optionnel) -->
+                <div class="form-group">
+                    <label for="numeroEtudiant">
+                        <i class="fas fa-graduation-cap"></i> Numéro étudiant
+                    </label>
+                    <input type="text" id="numeroEtudiant" placeholder="ETU2024001 (optionnel)">
+                    <small style="color: #666; font-size: 0.8rem;">Pour les étudiants uniquement</small>
+                </div>
+
+                <!-- Mot de passe -->
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i> Mot de passe
+                    </label>
+                    <div class="password-container">
+                        <input type="password" id="password" placeholder="Choisissez un mot de passe sécurisé" required minlength="6">
+                        <span class="toggle-password" id="togglePassword">
+                            <i class="fas fa-eye"></i>
+                        </span>
+                    </div>
+                    
+                    <!-- Barre de force du mot de passe -->
+                    <div class="password-strength">
+                        <div class="strength-bar" id="strengthBar"></div>
+                    </div>
+                    <span class="strength-text" id="strengthText">Force du mot de passe</span>
+                </div>
+
+                <!-- Confirmation du mot de passe -->
+                <div class="form-group">
+                    <label for="confirmPassword">
+                        <i class="fas fa-lock"></i> Confirmer le mot de passe
+                    </label>
+                    <div class="password-container">
+                        <input type="password" id="confirmPassword" placeholder="Répétez votre mot de passe" required>
+                        <span class="toggle-password" id="toggleConfirmPassword">
+                            <i class="fas fa-eye"></i>
+                        </span>
+                    </div>
+                    <span class="password-match" id="passwordMatch">
+                        <i class="fas fa-times"></i> Les mots de passe ne correspondent pas
+                    </span>
+                </div>
+
+                <!-- Conditions d'utilisation -->
+                <div class="checkbox">
+                    <input type="checkbox" id="acceptTerms" required>
+                    <span>
+                        J'accepte les 
+                        <a href="#" class="terms-link">conditions d'utilisation</a>
+                        et la 
+                        <a href="#" class="terms-link">politique de confidentialité</a>
+                    </span>
+                </div>
+
+                <!-- Bouton d'inscription -->
+                <button type="submit" class="btn btn-success" id="submitBtn" disabled>
+                    <i class="fas fa-user-plus"></i> Créer mon compte
+                </button>
+
+                <!-- Liens -->
+                <div class="auth-links">
+                    <div style="text-align: center; margin: 15px 0; color: #666;">
+                        <span>Déjà membre ?</span>
+                    </div>
+                    <a href="login.html" class="btn btn-secondary" style="text-align: center; display: block;">
+                        <i class="fas fa-sign-in-alt"></i> Se connecter
+                    </a>
+                    <a href="index.html" style="margin-top: 10px; display: block; text-align: center;">
+                        <i class="fas fa-arrow-left"></i> Retour à l'accueil
+                    </a>
+                </div>
+            </form>
+
+            <!-- Message d'erreur/succès -->
+            <div id="message" style="display: none; margin-top: 15px; padding: 10px; border-radius: 5px;"></div>
+        </div>
+    </div>
+
+    <script type="module">
+        import AuthManager from './modules/AuthManager.js';
+
+        class RegisterApp {
+            constructor() {
+                this.auth = new AuthManager();
+                this.passwordValid = false;
+                this.passwordsMatch = false;
+                this.termsAccepted = false;
+                this.init();
+            }
+
+            init() {
+                // Rediriger si déjà connecté
+                if (this.auth.estConnecte()) {
+                    window.location.href = 'index.html';
+                    return;
+                }
+
+                this.initEvents();
+                this.updateSubmitButton();
+            }
+
+            initEvents() {
+                // Soumission du formulaire
+                const form = document.getElementById('registerForm');
+                if (form) {
+                    form.addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        this.register();
+                    });
+                }
+
+                // Vérification du mot de passe en temps réel
+                const passwordInput = document.getElementById('password');
+                const confirmInput = document.getElementById('confirmPassword');
+                const termsCheckbox = document.getElementById('acceptTerms');
+
+                if (passwordInput) {
+                    passwordInput.addEventListener('input', () => {
+                        this.checkPasswordStrength();
+                        this.checkPasswordMatch();
+                        this.updateSubmitButton();
+                    });
+                }
+
+                if (confirmInput) {
+                    confirmInput.addEventListener('input', () => {
+                        this.checkPasswordMatch();
+                        this.updateSubmitButton();
+                    });
+                }
+
+                if (termsCheckbox) {
+                    termsCheckbox.addEventListener('change', () => {
+                        this.termsAccepted = termsCheckbox.checked;
+                        this.updateSubmitButton();
+                    });
+                }
+
+                // Afficher/masquer le mot de passe
+                const togglePassword = document.getElementById('togglePassword');
+                const toggleConfirm = document.getElementById('toggleConfirmPassword');
+
+                if (togglePassword) {
+                    togglePassword.addEventListener('click', () => {
+                        this.togglePasswordVisibility('password', togglePassword);
+                    });
+                }
+
+                if (toggleConfirm) {
+                    toggleConfirm.addEventListener('click', () => {
+                        this.togglePasswordVisibility('confirmPassword', toggleConfirm);
+                    });
+                }
+            }
+
+            togglePasswordVisibility(inputId, toggleElement) {
+                const input = document.getElementById(inputId);
+                const icon = toggleElement.querySelector('i');
+                
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.className = 'fas fa-eye-slash';
+                } else {
+                    input.type = 'password';
+                    icon.className = 'fas fa-eye';
+                }
+            }
+
+            checkPasswordStrength() {
+                const password = document.getElementById('password').value;
+                const strengthBar = document.getElementById('strengthBar');
+                const strengthText = document.getElementById('strengthText');
+                
+                let strength = 0;
+                let color = '#e74c3c';
+                let text = 'Très faible';
+                
+                // Vérifications
+                const hasMinLength = password.length >= 6;
+                const hasGoodLength = password.length >= 8;
+                const hasUppercase = /[A-Z]/.test(password);
+                const hasNumber = /[0-9]/.test(password);
+                const hasSpecial = /[!@#$%^&*]/.test(password);
+                
+                // Mettre à jour les exigences
+                this.updateRequirement('req-length', hasMinLength);
+                this.updateRequirement('req-uppercase', hasUppercase);
+                this.updateRequirement('req-number', hasNumber);
+                
+                // Calculer la force
+                if (hasMinLength) strength += 20;
+                if (hasGoodLength) strength += 20;
+                if (hasUppercase) strength += 20;
+                if (hasNumber) strength += 20;
+                if (hasSpecial) strength += 20;
+                
+                // Déterminer couleur et texte
+                if (strength >= 80) {
+                    color = '#27ae60';
+                    text = 'Très fort';
+                    this.passwordValid = true;
+                } else if (strength >= 60) {
+                    color = '#2ecc71';
+                    text = 'Fort';
+                    this.passwordValid = true;
+                } else if (strength >= 40) {
+                    color = '#f39c12';
+                    text = 'Moyen';
+                    this.passwordValid = true;
+                } else if (strength >= 20) {
+                    color = '#e74c3c';
+                    text = 'Faible';
+                    this.passwordValid = false;
+                } else {
+                    color = '#e74c3c';
+                    text = 'Très faible';
+                    this.passwordValid = false;
+                }
+                
+                // Mettre à jour l'interface
+                strengthBar.style.width = strength + '%';
+                strengthBar.style.background = color;
+                strengthText.textContent = `Force : ${text}`;
+                strengthText.style.color = color;
+            }
+
+            updateRequirement(elementId, isValid) {
+                const element = document.getElementById(elementId);
+                if (element) {
+                    element.className = isValid ? 'valid' : 'invalid';
+                }
+            }
+
+            checkPasswordMatch() {
+                const password = document.getElementById('password').value;
+                const confirm = document.getElementById('confirmPassword').value;
+                const matchElement = document.getElementById('passwordMatch');
+                
+                if (password === '' || confirm === '') {
+                    matchElement.style.display = 'none';
+                    this.passwordsMatch = false;
+                    return;
+                }
+                
+                if (password === confirm) {
+                    matchElement.innerHTML = '<i class="fas fa-check"></i> Les mots de passe correspondent';
+                    matchElement.className = 'password-match valid';
+                    matchElement.style.display = 'block';
+                    this.passwordsMatch = true;
+                } else {
+                    matchElement.innerHTML = '<i class="fas fa-times"></i> Les mots de passe ne correspondent pas';
+                    matchElement.className = 'password-match invalid';
+                    matchElement.style.display = 'block';
+                    this.passwordsMatch = false;
+                }
+            }
+
+            updateSubmitButton() {
+                const submitBtn = document.getElementById('submitBtn');
+                const isFormValid = this.passwordValid && this.passwordsMatch && this.termsAccepted;
+                
+                if (submitBtn) {
+                    submitBtn.disabled = !isFormValid;
+                    submitBtn.style.opacity = isFormValid ? '1' : '0.6';
+                    submitBtn.style.cursor = isFormValid ? 'pointer' : 'not-allowed';
+                }
+            }
+
+            async register() {
+                // Récupérer les valeurs du formulaire
+                const nom = document.getElementById('nom').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const numeroEtudiant = document.getElementById('numeroEtudiant').value.trim();
+                const password = document.getElementById('password').value;
+                
+                // Validation supplémentaire
+                if (!nom || !email || !password) {
+                    this.showMessage('Veuillez remplir tous les champs obligatoires', 'error');
+                    return;
+                }
+                
+                if (password.length < 6) {
+                    this.showMessage('Le mot de passe doit contenir au moins 6 caractères', 'error');
+                    return;
+                }
+                
+                // Désactiver le bouton pendant l'inscription
+                const submitBtn = document.getElementById('submitBtn');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Inscription en cours...';
+                
+                try {
+                    // Inscrire l'utilisateur
+                    const result = this.auth.inscrire(nom, email, password);
+                    
+                    if (result.success) {
+                        this.showMessage('Inscription réussie ! Redirection...', 'success');
+                        
+                        // Attendre 2 secondes puis rediriger
+                        setTimeout(() => {
+                            // Connecter automatiquement l'utilisateur
+                            const loginResult = this.auth.connecter(email, password);
+                            if (loginResult.success) {
+                                window.location.href = 'index.html';
+                            } else {
+                                window.location.href = 'login.html';
+                            }
+                        }, 2000);
+                    } else {
+                        this.showMessage(result.message, 'error');
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = '<i class="fas fa-user-plus"></i> Créer mon compte';
+                    }
+                } catch (error) {
+                    this.showMessage('Une erreur est survenue lors de l\'inscription', 'error');
+                    console.error('Erreur d\'inscription:', error);
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-user-plus"></i> Créer mon compte';
+                }
+            }
+
+            showMessage(text, type) {
+                const messageDiv = document.getElementById('message');
+                if (messageDiv) {
+                    messageDiv.textContent = text;
+                    messageDiv.style.display = 'block';
+                    messageDiv.style.background = type === 'success' ? '#d4edda' : '#f8d7da';
+                    messageDiv.style.color = type === 'success' ? '#155724' : '#721c24';
+                    messageDiv.style.border = type === 'success' ? '1px solid #c3e6cb' : '1px solid #f5c6cb';
+                    
+                    // Masquer le message après 5 secondes
+                    setTimeout(() => {
+                        messageDiv.style.display = 'none';
+                    }, 5000);
+                }
+            }
+        }
+
+        // Initialiser l'application d'inscription
+        new RegisterApp();
+    </script>
+</body>
+</html>
