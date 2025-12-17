@@ -3,1219 +3,1127 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bibliothèque Numérique - Accueil</title>
+    <title>Bibliothèque EMSI - Accueil</title>
+    
+    <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles COMPLETS inclus dans la page -->
     <style>
+        /* ===== RESET & BASE STYLES ===== */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #1a365d;
+            --secondary: #2d3748;
+            --accent: #4299e1;
+            --success: #38a169;
+            --warning: #ed8936;
+            --danger: #e53e3e;
+            --light-bg: #f7fafc;
+            --white: #ffffff;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --radius: 8px;
+            --transition: all 0.3s ease;
         }
         
         body {
-            background-color: #f5f5f5;
-            color: #333;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
             line-height: 1.6;
         }
         
-        /* Header et Navigation */
-        header {
-            background-color: #2c3e50;
-            color: white;
-            padding: 1rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        }
-        
         .container {
-            width: 90%;
+            width: 100%;
             max-width: 1200px;
             margin: 0 auto;
+            padding: 0 20px;
         }
         
-        .header-content {
+        /* ===== HEADER STYLES ===== */
+        .header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            height: 80px;
         }
         
         .logo {
             display: flex;
             align-items: center;
-            gap: 15px;
-            cursor: pointer;
+            gap: 12px;
+            text-decoration: none;
         }
         
         .logo i {
-            font-size: 2.2rem;
-            color: #3498db;
+            font-size: 2rem;
+            color: var(--accent);
         }
         
-        .logo h1 {
-            font-size: 1.8rem;
+        .logo-text h1 {
+            font-size: 1.5rem;
             font-weight: 700;
-            letter-spacing: 0.5px;
+            color: var(--primary);
+            margin: 0;
         }
         
-        nav ul {
+        .logo-text span {
+            color: var(--accent);
+        }
+        
+        .logo-text p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+        
+        .nav-links {
             display: flex;
-            list-style: none;
-            gap: 30px;
+            gap: 25px;
+            align-items: center;
         }
         
-        nav ul li a {
-            color: white;
+        .nav-link {
             text-decoration: none;
+            color: var(--text-dark);
             font-weight: 500;
-            font-size: 1.1rem;
-            transition: color 0.3s;
-            padding: 8px 12px;
-            border-radius: 4px;
+            padding: 8px 16px;
+            border-radius: var(--radius);
+            transition: var(--transition);
         }
         
-        nav ul li a:hover, nav ul li a.active {
-            color: #3498db;
-            background-color: rgba(255, 255, 255, 0.1);
-        }
-        
-        .auth-buttons {
-            display: flex;
-            gap: 15px;
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent);
+            background-color: rgba(66, 153, 225, 0.1);
         }
         
         .btn {
-            padding: 10px 22px;
-            border-radius: 50px;
-            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: var(--radius);
             font-weight: 600;
+            text-decoration: none;
             cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: 1rem;
+            border: 2px solid transparent;
+            transition: var(--transition);
         }
         
-        .btn-login {
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--white);
+            border-color: var(--accent);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .btn-outline {
             background-color: transparent;
-            color: white;
-            border: 2px solid white;
+            color: var(--accent);
+            border-color: var(--accent);
         }
         
-        .btn-login:hover {
-            background-color: white;
-            color: #2c3e50;
+        .btn-outline:hover {
+            background-color: var(--accent);
+            color: var(--white);
         }
         
-        .btn-signup {
-            background-color: #3498db;
-            color: white;
-            border: 2px solid #3498db;
-        }
-        
-        .btn-signup:hover {
-            background-color: #2980b9;
-            border-color: #2980b9;
-        }
-        
-        /* Section Hero avec image de bibliothèque */
-        .hero {
-            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1890&q=80');
-            background-size: cover;
-            background-position: center;
-            color: white;
+        /* ===== HERO SECTION ===== */
+        .hero-section {
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            color: var(--white);
             padding: 100px 0;
-            text-align: center;
-            margin-bottom: 50px;
         }
         
         .hero-content {
+            text-align: center;
             max-width: 800px;
             margin: 0 auto;
-            padding: 0 20px;
         }
         
-        .hero h2 {
+        .hero-title {
             font-size: 3rem;
-            margin-bottom: 20px;
             font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
         }
         
-        .hero p {
-            font-size: 1.3rem;
-            margin-bottom: 40px;
+        .hero-description {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
             opacity: 0.9;
         }
         
-        .search-container {
-            background-color: white;
-            border-radius: 50px;
-            padding: 5px;
-            max-width: 700px;
-            margin: 0 auto;
+        .hero-actions {
             display: flex;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
         }
         
-        .search-input {
-            flex: 1;
-            border: none;
-            padding: 20px 30px;
-            border-radius: 50px 0 0 50px;
+        .btn-lg {
+            padding: 15px 30px;
             font-size: 1.1rem;
-            outline: none;
         }
         
-        .search-btn {
-            background-color: #3498db;
-            color: white;
-            border: none;
-            padding: 0 40px;
-            border-radius: 50px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+        .btn-outline-light {
+            border-color: var(--white);
+            color: var(--white);
         }
         
-        .search-btn:hover {
-            background-color: #2980b9;
+        .btn-outline-light:hover {
+            background-color: var(--white);
+            color: var(--primary);
         }
         
-        /* Section Catalogue */
-        .catalogue {
-            padding: 60px 0;
+        /* ===== SECTIONS ===== */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .bg-light {
+            background-color: var(--light-bg);
         }
         
         .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
             text-align: center;
             margin-bottom: 50px;
+            color: var(--text-dark);
         }
         
-        .section-title h2 {
-            font-size: 2.5rem;
-            color: #2c3e50;
-            margin-bottom: 15px;
-            position: relative;
-            display: inline-block;
-        }
-        
-        .section-title h2:after {
-            content: '';
-            position: absolute;
-            width: 70%;
-            height: 4px;
-            background-color: #3498db;
-            bottom: -10px;
-            left: 15%;
-            border-radius: 2px;
-        }
-        
-        .section-title p {
-            color: #7f8c8d;
-            font-size: 1.2rem;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-        
-        /* Livres en vedette */
-        .featured-books {
+        /* ===== FEATURES GRID ===== */
+        .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 30px;
-            margin-bottom: 60px;
         }
         
-        .book-card {
-            background-color: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-            transition: transform 0.3s, box-shadow 0.3s;
+        .feature-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
         }
         
-        .book-card:hover {
+        .feature-card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
         }
         
-        .book-cover {
-            height: 300px;
-            overflow: hidden;
-            position: relative;
-        }
-        
-        .book-cover img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s;
-        }
-        
-        .book-card:hover .book-cover img {
-            transform: scale(1.05);
-        }
-        
-        .favorite-btn {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            background: rgba(255, 255, 255, 0.9);
-            border: none;
-            width: 40px;
-            height: 40px;
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
-            font-size: 1.2rem;
-            color: #ccc;
-            transition: all 0.3s;
+            color: var(--white);
+            font-size: 2rem;
         }
         
-        .favorite-btn:hover {
-            background: white;
-            transform: scale(1.1);
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
         }
         
-        .favorite-btn.active {
-            color: #e74c3c;
+        /* ===== BOOKS SECTION ===== */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
         }
         
-        .book-info {
+        .section-tools {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            min-width: 250px;
+        }
+        
+        .search-box i {
+            color: var(--text-light);
+            margin-right: 10px;
+        }
+        
+        .search-box input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 1rem;
+            background: transparent;
+        }
+        
+        .form-select {
+            padding: 10px 15px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            background: var(--white);
+            font-size: 1rem;
+            min-width: 180px;
+        }
+        
+        /* ===== BOOKS GRID ===== */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .book-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .book-cover {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 3rem;
+        }
+        
+        .book-content {
             padding: 20px;
         }
         
         .book-title {
             font-size: 1.3rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--text-dark);
         }
         
         .book-author {
-            color: #7f8c8d;
+            color: var(--text-light);
             font-size: 1rem;
             margin-bottom: 15px;
         }
         
-        .book-desc {
-            color: #555;
-            font-size: 0.95rem;
-            margin-bottom: 20px;
-            line-height: 1.5;
-        }
-        
         .book-meta {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
         }
         
-        .book-category {
-            background-color: #ecf0f1;
-            color: #2c3e50;
-            padding: 5px 12px;
+        .book-meta span {
+            padding: 5px 10px;
             border-radius: 20px;
             font-size: 0.85rem;
-            font-weight: 600;
+            font-weight: 500;
         }
         
-        .book-btn {
-            background-color: #3498db;
-            color: white;
-            border: none;
-            padding: 8px 18px;
-            border-radius: 4px;
-            font-weight: 600;
+        .book-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .action-btn {
+            padding: 10px 15px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            background: transparent;
             cursor: pointer;
-            transition: background-color 0.3s;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.9rem;
         }
         
-        .book-btn:hover {
-            background-color: #2980b9;
+        .action-btn:hover {
+            background-color: var(--light-bg);
         }
         
-        /* Statistiques */
-        .stats {
-            background-color: #2c3e50;
-            color: white;
-            padding: 70px 0;
-            margin: 60px 0;
+        .btn-view {
+            flex: 1;
         }
         
-        .stats-container {
+        /* ===== STATS SECTION ===== */
+        .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 30px;
-            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
         }
         
-        .stat-item {
-            padding: 20px;
+        .stat-card {
+            text-align: center;
+            padding: 30px;
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
         }
         
         .stat-number {
             font-size: 3rem;
             font-weight: 700;
-            color: #3498db;
+            color: var(--primary);
             margin-bottom: 10px;
         }
         
-        .stat-text {
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: var(--white);
+            text-align: center;
+            padding: 80px 0;
+        }
+        
+        .cta-section .section-title {
+            color: var(--white);
+        }
+        
+        .lead {
             font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
             opacity: 0.9;
         }
         
-        /* Footer */
-        footer {
-            background-color: #1a252f;
-            color: white;
-            padding: 50px 0 20px;
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--secondary);
+            color: var(--white);
+            padding: 60px 0 30px;
         }
         
-        .footer-content {
+        .footer-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 40px;
             margin-bottom: 40px;
         }
         
-        .footer-section h3 {
-            font-size: 1.5rem;
-            margin-bottom: 20px;
-            color: #3498db;
-        }
-        
-        .footer-section p {
-            opacity: 0.8;
+        .footer h3, .footer h4 {
+            color: var(--accent);
             margin-bottom: 20px;
         }
         
-        .footer-links {
+        .footer ul {
             list-style: none;
+            padding: 0;
         }
         
-        .footer-links li {
-            margin-bottom: 12px;
+        .footer ul li {
+            margin-bottom: 10px;
         }
         
-        .footer-links li a {
+        .footer a {
             color: #ddd;
             text-decoration: none;
-            transition: color 0.3s;
+            transition: var(--transition);
         }
         
-        .footer-links li a:hover {
-            color: #3498db;
+        .footer a:hover {
+            color: var(--accent);
         }
         
-        .social-links {
-            display: flex;
-            gap: 15px;
-            margin-top: 20px;
-        }
-        
-        .social-links a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            background-color: #2c3e50;
-            border-radius: 50%;
-            color: white;
-            text-decoration: none;
-            transition: background-color 0.3s;
-        }
-        
-        .social-links a:hover {
-            background-color: #3498db;
-        }
-        
-        .copyright {
+        .footer-bottom {
             text-align: center;
-            padding-top: 20px;
-            border-top: 1px solid #2c3e50;
-            opacity: 0.7;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
             font-size: 0.9rem;
         }
         
-        /* Modal */
-        .modal {
-            display: none;
+        /* ===== UTILITIES ===== */
+        .text-center {
+            text-align: center;
+        }
+        
+        .mt-4 {
+            margin-top: 30px;
+        }
+        
+        .mb-3 {
+            margin-bottom: 15px;
+        }
+        
+        .mb-4 {
+            margin-bottom: 20px;
+        }
+        
+        /* ===== MODALS ===== */
+        .modal-overlay {
             position: fixed;
             top: 0;
             left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.7);
-            z-index: 1000;
-            justify-content: center;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
             align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
         }
         
         .modal-content {
-            background-color: white;
-            padding: 40px;
-            border-radius: 10px;
-            max-width: 500px;
-            width: 90%;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            background: var(--white);
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
         }
         
         .modal-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 25px;
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
         }
         
         .modal-header h3 {
-            font-size: 1.8rem;
-            color: #2c3e50;
+            margin: 0;
+            color: var(--primary);
         }
         
-        .close-modal {
+        .modal-close {
             background: none;
             border: none;
-            font-size: 1.8rem;
+            font-size: 1.5rem;
             cursor: pointer;
-            color: #7f8c8d;
-            transition: color 0.3s;
+            color: var(--text-light);
         }
         
-        .close-modal:hover {
-            color: #e74c3c;
+        .modal-body {
+            padding: 20px;
         }
         
-        .form-group {
-            margin-bottom: 20px;
+        .modal-footer {
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
         }
         
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: #2c3e50;
-        }
-        
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 12px 15px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-size: 1rem;
-        }
-        
-        .form-group textarea {
-            min-height: 120px;
-            resize: vertical;
-        }
-        
-        .modal-btn {
-            background-color: #3498db;
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 5px;
-            font-weight: 600;
-            cursor: pointer;
-            width: 100%;
-            font-size: 1.1rem;
-            transition: background-color 0.3s;
-        }
-        
-        .modal-btn:hover {
-            background-color: #2980b9;
-        }
-        
-        .notification {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background-color: #2ecc71;
-            color: white;
-            padding: 15px 25px;
-            border-radius: 5px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-            z-index: 1001;
-            display: none;
-            animation: slideIn 0.3s ease;
-        }
-        
-        @keyframes slideIn {
-            from {
-                transform: translateX(100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
-        }
-        
-        /* Responsive */
-        @media (max-width: 768px) {
-            .header-content {
-                flex-direction: column;
-                gap: 20px;
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.5rem;
             }
             
-            nav ul {
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                height: auto;
+                padding: 15px 0;
+            }
+            
+            .nav-links {
+                margin-top: 15px;
                 flex-wrap: wrap;
                 justify-content: center;
-                gap: 15px;
             }
             
-            .hero h2 {
-                font-size: 2.2rem;
+            .hero-title {
+                font-size: 2rem;
             }
             
-            .hero p {
-                font-size: 1.1rem;
+            .hero-description {
+                font-size: 1rem;
             }
             
-            .search-container {
+            .section {
+                padding: 60px 0;
+            }
+            
+            .section-header {
                 flex-direction: column;
-                border-radius: 10px;
+                align-items: stretch;
             }
             
-            .search-input {
-                border-radius: 10px 10px 0 0;
+            .section-tools {
+                flex-direction: column;
+                width: 100%;
             }
             
-            .search-btn {
-                border-radius: 0 0 10px 10px;
-                padding: 15px;
+            .search-box, .form-select {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 1.8rem;
             }
             
-            .featured-books {
-                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            .hero-actions {
+                flex-direction: column;
+            }
+            
+            .books-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 <body>
-    <!-- Header et Navigation -->
-    <header>
+    <!-- Header -->
+    <header class="header">
         <div class="container">
-            <div class="header-content">
-                <div class="logo" id="logo">
-                    <i class="fas fa-book-open"></i>
-                    <h1>Bibliothèque Numérique</h1>
-                </div>
+            <div class="nav-container">
+                <a href="#" class="logo">
+                    <i class="fas fa-book-reader"></i>
+                    <div class="logo-text">
+                        <h1>Bibliothèque<span>EMSI</span></h1>
+                        <p>Système de gestion</p>
+                    </div>
+                </a>
                 
-                <nav>
-                    <ul>
-                        <li><a href="#" class="active" id="nav-accueil">Accueil</a></li>
-                        <li><a href="#" id="nav-catalogue">Catalogue</a></li>
-                        <li><a href="#" id="nav-nouveautes">Nouveautés</a></li>
-                        <li><a href="#" id="nav-categories">Catégories</a></li>
-                        <li><a href="#" id="nav-apropos">À propos</a></li>
-                        <li><a href="#" id="nav-contact">Contact</a></li>
-                    </ul>
-                </nav>
-                
-                <div class="auth-buttons">
-                    <button class="btn btn-login" id="login-btn">Connexion</button>
-                    <button class="btn btn-signup" id="signup-btn">Inscription</button>
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link active">Accueil</a>
+                    <a href="#books" class="nav-link">Livres</a>
+                    <a href="login.html" class="nav-link">Connexion</a>
+                    <a href="register.html" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i> Inscription
+                    </a>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Section Hero avec image de bibliothèque -->
-    <section class="hero">
-        <div class="hero-content">
-            <h2>Découvrez notre vaste collection de livres numériques</h2>
-            <p>Accédez à des milliers d'ouvrages en ligne, de classiques aux dernières nouveautés, gratuitement et sans limite.</p>
-            
-            <div class="search-container">
-                <input type="text" class="search-input" id="search-input" placeholder="Rechercher un livre, un auteur, un genre...">
-                <button class="search-btn" id="search-btn"><i class="fas fa-search"></i> Rechercher</button>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Bienvenue à la Bibliothèque EMSI</h1>
+                <p class="hero-description">
+                    Découvrez notre vaste collection de plus de 10,000 livres. Empruntez, lisez et explorez 
+                    le monde de la connaissance avec notre plateforme moderne et intuitive.
+                </p>
+                <div class="hero-actions">
+                    <a href="#books" class="btn btn-primary btn-lg">
+                        <i class="fas fa-book-open"></i> Explorer la Collection
+                    </a>
+                    <a href="register.html" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-user-plus"></i> S'inscrire Gratuitement
+                    </a>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Section Catalogue -->
-    <section class="catalogue container">
-        <div class="section-title">
-            <h2>Catalogue des Livres</h2>
-            <p>Explorez notre collection soigneusement sélectionnée de livres numériques</p>
-        </div>
-        
-        <div class="featured-books" id="books-container">
-            <!-- Les livres seront générés dynamiquement -->
+    <!-- Features Section -->
+    <section class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Fonctionnalités Principales</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Gestion des Emprunts</h3>
+                    <p>Consultez et gérez vos emprunts en cours facilement depuis votre espace personnel.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Liste de Favoris</h3>
+                    <p>Créez votre liste de livres préférés pour les retrouver rapidement.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3>Historique de Lecture</h3>
+                    <p>Conservez un historique complet de tous les livres que vous avez lus.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>Panier d'Emprunts</h3>
+                    <p>Sélectionnez plusieurs livres et empruntez-les en une seule fois.</p>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- Section Statistiques -->
-    <section class="stats">
+    <!-- Books Section -->
+    <section id="books" class="section">
         <div class="container">
-            <div class="stats-container">
-                <div class="stat-item">
-                    <div class="stat-number">15,000+</div>
-                    <div class="stat-text">Livres numériques</div>
+            <div class="section-header">
+                <h2 class="section-title">Notre Sélection de Livres</h2>
+                <div class="section-tools">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchBooks" placeholder="Rechercher un livre...">
+                    </div>
+                    <select id="filterCategory" class="form-select">
+                        <option value="">Toutes catégories</option>
+                        <option value="Fiction">Fiction</option>
+                        <option value="Philosophie">Philosophie</option>
+                        <option value="Classique">Classique</option>
+                        <option value="Science-Fiction">Science-Fiction</option>
+                        <option value="Aventure">Aventure</option>
+                    </select>
                 </div>
-                <div class="stat-item">
-                    <div class="stat-number">2,500+</div>
-                    <div class="stat-text">Auteurs</div>
+            </div>
+
+            <!-- Books Grid -->
+            <div class="books-grid" id="booksGrid">
+                <!-- Les livres seront chargés dynamiquement -->
+            </div>
+
+            <!-- Loading State -->
+            <div id="loadingBooks" class="text-center" style="display: none;">
+                <div style="display: inline-block; width: 50px; height: 50px; border: 3px solid #f3f3f3; border-top: 3px solid var(--accent); border-radius: 50%; animation: spin 1s linear infinite;"></div>
+                <p style="margin-top: 15px;">Chargement des livres...</p>
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyBooks" class="text-center" style="display: none;">
+                <i class="fas fa-book fa-3x" style="color: #ccc; margin-bottom: 15px;"></i>
+                <h3>Aucun livre trouvé</h3>
+                <p>Essayez de modifier vos critères de recherche</p>
+            </div>
+
+            <!-- Load More -->
+            <div class="text-center mt-4" id="loadMoreContainer" style="display: none;">
+                <button class="btn btn-outline" id="btnLoadMore">
+                    <i class="fas fa-sync"></i> Charger plus de livres
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Bibliothèque en Chiffres</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="statBooks">10,000+</div>
+                    <p>Livres Disponibles</p>
                 </div>
-                <div class="stat-item">
-                    <div class="stat-number">50+</div>
-                    <div class="stat-text">Catégories</div>
+                <div class="stat-card">
+                    <div class="stat-number" id="statMembers">2,500+</div>
+                    <p>Membres Actifs</p>
                 </div>
-                <div class="stat-item">
-                    <div class="stat-number">120,000+</div>
-                    <div class="stat-text">Lecteurs actifs</div>
+                <div class="stat-card">
+                    <div class="stat-number" id="statLoans">1,200+</div>
+                    <p>Emprunts ce Mois</p>
                 </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="statCategories">50+</div>
+                    <p>Catégories</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="section-title">Prêt à Commencer ?</h2>
+            <p class="lead">
+                Rejoignez notre communauté de lecteurs passionnés et accédez à des milliers de livres gratuitement.
+            </p>
+            <div class="hero-actions">
+                <a href="register.html" class="btn btn-light btn-lg">
+                    <i class="fas fa-user-plus"></i> Créer un Compte
+                </a>
+                <a href="#books" class="btn btn-outline-light btn-lg">
+                    <i class="fas fa-book"></i> Explorer sans Compte
+                </a>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer>
+    <footer class="footer">
         <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>Bibliothèque Numérique</h3>
-                    <p>Notre mission est de rendre la connaissance accessible à tous grâce à une vaste collection de livres numériques gratuits.</p>
-                    <div class="social-links">
-                        <a href="#" id="social-facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" id="social-twitter"><i class="fab fa-twitter"></i></a>
-                        <a href="#" id="social-instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" id="social-linkedin"><i class="fab fa-linkedin-in"></i></a>
-                    </div>
+            <div class="footer-grid">
+                <div>
+                    <h3><i class="fas fa-book"></i> Bibliothèque EMSI</h3>
+                    <p>Votre bibliothèque numérique et physique pour tous les passionnés de lecture.</p>
                 </div>
-                
-                <div class="footer-section">
-                    <h3>Liens rapides</h3>
-                    <ul class="footer-links">
-                        <li><a href="#" id="footer-accueil">Accueil</a></li>
-                        <li><a href="#" id="footer-catalogue">Catalogue complet</a></li>
-                        <li><a href="#" id="footer-nouveautes">Nouveautés</a></li>
-                        <li><a href="#" id="footer-populaires">Livres populaires</a></li>
-                        <li><a href="#" id="footer-aide">Aide & FAQ</a></li>
+                <div>
+                    <h4>Liens Rapides</h4>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="#books">Livres</a></li>
+                        <li><a href="login.html">Connexion</a></li>
+                        <li><a href="register.html">Inscription</a></li>
                     </ul>
                 </div>
-                
-                <div class="footer-section">
-                    <h3>Catégories populaires</h3>
-                    <ul class="footer-links">
-                        <li><a href="#" id="cat-classique">Littérature classique</a></li>
-                        <li><a href="#" id="cat-sf">Science-fiction</a></li>
-                        <li><a href="#" id="cat-policier">Romans policiers</a></li>
-                        <li><a href="#" id="cat-philo">Philosophie</a></li>
-                        <li><a href="#" id="cat-histoire">Histoire</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-section">
-                    <h3>Contact</h3>
-                    <p><i class="fas fa-map-marker-alt"></i> 123 Rue de la Bibliothèque, Paris</p>
-                    <p><i class="fas fa-envelope"></i> contact@bibliotheque-numerique.fr</p>
-                    <p><i class="fas fa-phone"></i> +33 1 23 45 67 89</p>
+                <div>
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Rue du Savoir, Casablanca</p>
+                    <p><i class="fas fa-phone"></i> +212 5 XX XX XX XX</p>
+                    <p><i class="fas fa-envelope"></i> contact@bibliotheque-emsi.ma</p>
                 </div>
             </div>
-            
-            <div class="copyright">
-                <p>&copy; 2025 Bibliothèque Numérique - Projet JavaScript. Tous droits réservés.</p>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Bibliothèque EMSI. Tous droits réservés.</p>
+                <p>Projet académique - Développement Web</p>
             </div>
         </div>
     </footer>
 
-    <!-- Modal de Connexion -->
-    <div class="modal" id="login-modal">
+    <!-- Book Details Modal -->
+    <div id="modalBookDetails" class="modal-overlay">
         <div class="modal-content">
             <div class="modal-header">
-                <h3>Connexion</h3>
-                <button class="close-modal" id="close-login">&times;</button>
+                <h3 id="modalBookTitle">Titre du Livre</h3>
+                <button class="modal-close" onclick="closeModal('modalBookDetails')">&times;</button>
             </div>
-            <form id="login-form">
-                <div class="form-group">
-                    <label for="login-email">Email</label>
-                    <input type="email" id="login-email" placeholder="votre@email.com" required>
+            <div class="modal-body">
+                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                    <div class="book-cover" style="width: 150px; height: 200px; flex-shrink: 0;">
+                        <i class="fas fa-book fa-2x"></i>
+                    </div>
+                    <div style="flex: 1;">
+                        <p><strong>Auteur:</strong> <span id="modalBookAuthor"></span></p>
+                        <p><strong>Catégorie:</strong> <span id="modalBookCategory"></span></p>
+                        <p><strong>Disponibilité:</strong> <span id="modalBookStatus"></span></p>
+                        <p><strong>Description:</strong></p>
+                        <p id="modalBookDescription" style="margin-top: 10px;"></p>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="login-password">Mot de passe</label>
-                    <input type="password" id="login-password" placeholder="Votre mot de passe" required>
-                </div>
-                <button type="submit" class="modal-btn">Se connecter</button>
-            </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="btnToggleFavorite">
+                    <i class="far fa-heart"></i> Ajouter aux Favoris
+                </button>
+                <button class="btn btn-primary" id="btnAddToCart">
+                    <i class="fas fa-cart-plus"></i> Emprunter
+                </button>
+            </div>
         </div>
     </div>
 
-    <!-- Modal d'Inscription -->
-    <div class="modal" id="signup-modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3>Inscription</h3>
-                <button class="close-modal" id="close-signup">&times;</button>
-            </div>
-            <form id="signup-form">
-                <div class="form-group">
-                    <label for="signup-name">Nom complet</label>
-                    <input type="text" id="signup-name" placeholder="Votre nom complet" required>
-                </div>
-                <div class="form-group">
-                    <label for="signup-email">Email</label>
-                    <input type="email" id="signup-email" placeholder="votre@email.com" required>
-                </div>
-                <div class="form-group">
-                    <label for="signup-password">Mot de passe</label>
-                    <input type="password" id="signup-password" placeholder="Créez un mot de passe" required>
-                </div>
-                <div class="form-group">
-                    <label for="signup-confirm">Confirmer le mot de passe</label>
-                    <input type="password" id="signup-confirm" placeholder="Confirmez votre mot de passe" required>
-                </div>
-                <button type="submit" class="modal-btn">S'inscrire</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Modal de Contact -->
-    <div class="modal" id="contact-modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3>Nous contacter</h3>
-                <button class="close-modal" id="close-contact">&times;</button>
-            </div>
-            <form id="contact-form">
-                <div class="form-group">
-                    <label for="contact-name">Nom</label>
-                    <input type="text" id="contact-name" placeholder="Votre nom" required>
-                </div>
-                <div class="form-group">
-                    <label for="contact-email">Email</label>
-                    <input type="email" id="contact-email" placeholder="votre@email.com" required>
-                </div>
-                <div class="form-group">
-                    <label for="contact-subject">Sujet</label>
-                    <input type="text" id="contact-subject" placeholder="Sujet de votre message" required>
-                </div>
-                <div class="form-group">
-                    <label for="contact-message">Message</label>
-                    <textarea id="contact-message" placeholder="Votre message..." required></textarea>
-                </div>
-                <button type="submit" class="modal-btn">Envoyer le message</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Notification -->
-    <div class="notification" id="notification"></div>
-
+    <!-- JavaScript SIMPLIFIÉ qui fonctionne -->
     <script>
-        // DONNÉES DES LIVRES
-        const books = [
+        // Données de livres
+        const sampleBooks = [
             {
                 id: 1,
-                title: "Le Maître et Marguerite",
-                author: "Mikhaïl Boulgakov",
-                description: "Un roman fascinant mêlant réalisme et fantastique, considéré comme un chef-d'œuvre de la littérature russe.",
-                category: "Classique",
-                image: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80",
-                isFavorite: false
+                title: "Le Petit Prince",
+                author: "Antoine de Saint-Exupéry",
+                category: "Fiction",
+                description: "Un conte poétique et philosophique sous l'apparence d'un livre pour enfants.",
+                copies: 5,
+                year: 1943
             },
             {
                 id: 2,
                 title: "L'Étranger",
                 author: "Albert Camus",
-                description: "Un roman existentialiste qui explore l'absurdité de la vie à travers le personnage de Meursault.",
                 category: "Philosophie",
-                image: "https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=898&q=80",
-                isFavorite: false
+                description: "Roman sur l'absurdité de la condition humaine.",
+                copies: 3,
+                year: 1942
             },
             {
                 id: 3,
-                title: "Cent ans de solitude",
-                author: "Gabriel García Márquez",
-                description: "L'œuvre majeure du réalisme magique qui raconte l'histoire de la famille Buendía sur plusieurs générations.",
-                category: "Roman",
-                image: "https://images.unsplash.com/photo-1532012197267-da84d127e765?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80",
-                isFavorite: false
+                title: "Les Misérables",
+                author: "Victor Hugo",
+                category: "Classique",
+                description: "Roman historique français du XIXe siècle.",
+                copies: 4,
+                year: 1862
             },
             {
                 id: 4,
-                title: "Les Misérables",
-                author: "Victor Hugo",
-                description: "Une fresque historique et sociale monumentale qui suit le destin de Jean Valjean dans la France du XIXe siècle.",
-                category: "Classique",
-                image: "https://images.unsplash.com/photo-1621351183012-e2f9972dd9bf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80",
-                isFavorite: false
+                title: "Le Comte de Monte-Cristo",
+                author: "Alexandre Dumas",
+                category: "Aventure",
+                description: "Roman d'aventures historique.",
+                copies: 2,
+                year: 1844
             },
             {
                 id: 5,
-                title: "Harry Potter à l'école des sorciers",
-                author: "J.K. Rowling",
-                description: "Le premier tome de la saga fantastique qui a captivé des millions de lecteurs à travers le monde.",
-                category: "Fantasy",
-                image: "https://images.unsplash.com/photo-1621351183012-e2f9972dd9bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-                isFavorite: false
+                title: "Vingt mille lieues sous les mers",
+                author: "Jules Verne",
+                category: "Science-Fiction",
+                description: "Roman d'aventures et de science-fiction.",
+                copies: 7,
+                year: 1870
             },
             {
                 id: 6,
                 title: "1984",
                 author: "George Orwell",
-                description: "Un roman dystopique dépeignant une société totalitaire sous surveillance constante.",
-                category: "Science-fiction",
-                image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-                isFavorite: false
+                category: "Science-Fiction",
+                description: "Roman dystopique sur une société totalitaire.",
+                copies: 6,
+                year: 1949
             }
         ];
 
-        // ÉTAT DE L'APPLICATION
-        const appState = {
-            currentUser: null,
-            favorites: [],
-            filteredBooks: [...books]
-        };
+        // État de l'application
+        let books = [...sampleBooks];
+        let filteredBooks = [...books];
+        let currentPage = 1;
+        const booksPerPage = 6;
 
-        // FONCTIONS UTILITAIRES
-        function showNotification(message, type = 'success') {
-            const notification = document.getElementById('notification');
-            notification.textContent = message;
-            notification.style.backgroundColor = type === 'success' ? '#2ecc71' : 
-                                              type === 'error' ? '#e74c3c' : 
-                                              type === 'info' ? '#3498db' : '#f39c12';
-            notification.style.display = 'block';
-            
-            setTimeout(() => {
-                notification.style.display = 'none';
-            }, 3000);
-        }
-
-        function showModal(modalId) {
-            document.getElementById(modalId).style.display = 'flex';
-        }
-
-        function hideModal(modalId) {
-            document.getElementById(modalId).style.display = 'none';
-        }
-
-        // RENDU DES LIVRES
-        function renderBooks(booksToRender) {
-            const container = document.getElementById('books-container');
-            container.innerHTML = '';
-            
-            booksToRender.forEach(book => {
-                const bookCard = document.createElement('div');
-                bookCard.className = 'book-card';
-                bookCard.innerHTML = `
-                    <div class="book-cover">
-                        <img src="${book.image}" alt="${book.title}">
-                        <button class="favorite-btn ${book.isFavorite ? 'active' : ''}" data-id="${book.id}">
-                            <i class="fas fa-heart"></i>
-                        </button>
-                    </div>
-                    <div class="book-info">
-                        <h3 class="book-title">${book.title}</h3>
-                        <p class="book-author">${book.author}</p>
-                        <p class="book-desc">${book.description}</p>
-                        <div class="book-meta">
-                            <span class="book-category">${book.category}</span>
-                            <button class="book-btn" data-id="${book.id}">Lire</button>
-                        </div>
-                    </div>
-                `;
-                container.appendChild(bookCard);
-            });
-            
-            // Ajouter les événements après le rendu
-            attachBookEvents();
-        }
-
-        // FONCTIONNALITÉS DES LIVRES
-        function attachBookEvents() {
-            // Boutons "Lire"
-            document.querySelectorAll('.book-btn').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    const bookId = parseInt(this.getAttribute('data-id'));
-                    const book = books.find(b => b.id === bookId);
-                    if (book) {
-                        showNotification(`Ouverture du livre : "${book.title}"`, 'info');
-                        // Simuler la lecture
-                        setTimeout(() => {
-                            alert(`Vous lisez maintenant : "${book.title}"\n\nProfitez de votre lecture !`);
-                        }, 500);
-                    }
-                });
-            });
-            
-            // Boutons "Favoris"
-            document.querySelectorAll('.favorite-btn').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    const bookId = parseInt(this.getAttribute('data-id'));
-                    const book = books.find(b => b.id === bookId);
-                    
-                    if (book) {
-                        book.isFavorite = !book.isFavorite;
-                        this.classList.toggle('active');
-                        
-                        if (book.isFavorite) {
-                            showNotification(`"${book.title}" ajouté aux favoris`, 'success');
-                        } else {
-                            showNotification(`"${book.title}" retiré des favoris`, 'info');
-                        }
-                    }
-                });
-            });
-        }
-
-        // FONCTIONNALITÉ DE RECHERCHE
-        function performSearch(query) {
-            if (!query.trim()) {
-                appState.filteredBooks = [...books];
-            } else {
-                const searchTerm = query.toLowerCase();
-                appState.filteredBooks = books.filter(book => 
-                    book.title.toLowerCase().includes(searchTerm) ||
-                    book.author.toLowerCase().includes(searchTerm) ||
-                    book.category.toLowerCase().includes(searchTerm) ||
-                    book.description.toLowerCase().includes(searchTerm)
-                );
-            }
-            
-            renderBooks(appState.filteredBooks);
-            
-            if (appState.filteredBooks.length === 0) {
-                showNotification("Aucun livre trouvé pour votre recherche", 'info');
-            } else {
-                showNotification(`${appState.filteredBooks.length} livre(s) trouvé(s)`, 'success');
-            }
-        }
-
-        // AUTHENTIFICATION
-        function handleLogin(event) {
-            event.preventDefault();
-            const email = document.getElementById('login-email').value;
-            const password = document.getElementById('login-password').value;
-            
-            if (email && password) {
-                appState.currentUser = { email, name: email.split('@')[0] };
-                showNotification(`Bienvenue ${appState.currentUser.name} !`, 'success');
-                hideModal('login-modal');
-                
-                // Mettre à jour l'interface
-                document.getElementById('login-btn').textContent = 'Mon Compte';
-                document.getElementById('signup-btn').style.display = 'none';
-            }
-        }
-
-        function handleSignup(event) {
-            event.preventDefault();
-            const name = document.getElementById('signup-name').value;
-            const email = document.getElementById('signup-email').value;
-            const password = document.getElementById('signup-password').value;
-            const confirmPassword = document.getElementById('signup-confirm').value;
-            
-            if (password !== confirmPassword) {
-                showNotification("Les mots de passe ne correspondent pas", 'error');
-                return;
-            }
-            
-            if (name && email && password) {
-                appState.currentUser = { email, name };
-                showNotification(`Compte créé avec succès, bienvenue ${name} !`, 'success');
-                hideModal('signup-modal');
-                
-                // Mettre à jour l'interface
-                document.getElementById('login-btn').textContent = 'Mon Compte';
-                document.getElementById('signup-btn').style.display = 'none';
-            }
-        }
-
-        // CONTACT
-        function handleContact(event) {
-            event.preventDefault();
-            const name = document.getElementById('contact-name').value;
-            const email = document.getElementById('contact-email').value;
-            const subject = document.getElementById('contact-subject').value;
-            const message = document.getElementById('contact-message').value;
-            
-            showNotification(`Message envoyé ! Nous vous répondrons à ${email} sous 48h.`, 'success');
-            hideModal('contact-modal');
-            
-            // Réinitialiser le formulaire
-            document.getElementById('contact-form').reset();
-        }
-
-        // NAVIGATION
-        function setupNavigation() {
-            // Logo - Retour à l'accueil
-            document.getElementById('logo').addEventListener('click', () => {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                showNotification("Retour à l'accueil", 'info');
-            });
-            
-            // Navigation principale
-            const navItems = ['accueil', 'catalogue', 'nouveautes', 'categories', 'apropos', 'contact'];
-            navItems.forEach(item => {
-                document.getElementById(`nav-${item}`).addEventListener('click', (e) => {
-                    e.preventDefault();
-                    
-                    // Mettre à jour la navigation active
-                    document.querySelectorAll('nav a').forEach(link => link.classList.remove('active'));
-                    e.target.classList.add('active');
-                    
-                    // Actions spécifiques
-                    if (item === 'contact') {
-                        showModal('contact-modal');
-                    } else if (item === 'catalogue') {
-                        document.querySelector('.catalogue').scrollIntoView({ behavior: 'smooth' });
-                        showNotification("Naviguer vers le catalogue", 'info');
-                    } else if (item === 'nouveautes') {
-                        showNotification("Fonctionnalité 'Nouveautés' à venir", 'info');
-                    } else if (item === 'categories') {
-                        showNotification("Fonctionnalité 'Catégories' à venir", 'info');
-                    } else if (item === 'apropos') {
-                        showNotification("Fonctionnalité 'À propos' à venir", 'info');
-                    }
-                });
-            });
-            
-            // Liens du footer
-            const footerLinks = ['accueil', 'catalogue', 'nouveautes', 'populaires', 'aide'];
-            footerLinks.forEach(link => {
-                document.getElementById(`footer-${link}`).addEventListener('click', (e) => {
-                    e.preventDefault();
-                    if (link === 'accueil') {
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                    } else {
-                        showNotification(`Fonctionnalité "${link}" à venir`, 'info');
-                    }
-                });
-            });
-            
-            // Catégories du footer
-            const categories = ['classique', 'sf', 'policier', 'philo', 'histoire'];
-            categories.forEach(cat => {
-                document.getElementById(`cat-${cat}`).addEventListener('click', (e) => {
-                    e.preventDefault();
-                    performSearch(cat === 'sf' ? 'science-fiction' : 
-                                 cat === 'policier' ? 'policier' : 
-                                 cat === 'philo' ? 'philosophie' : cat);
-                    document.querySelector('.catalogue').scrollIntoView({ behavior: 'smooth' });
-                });
-            });
-            
-            // Réseaux sociaux
-            document.getElementById('social-facebook').addEventListener('click', (e) => {
-                e.preventDefault();
-                showNotification("Ouverture de Facebook", 'info');
-            });
-            document.getElementById('social-twitter').addEventListener('click', (e) => {
-                e.preventDefault();
-                showNotification("Ouverture de Twitter", 'info');
-            });
-            document.getElementById('social-instagram').addEventListener('click', (e) => {
-                e.preventDefault();
-                showNotification("Ouverture d'Instagram", 'info');
-            });
-            document.getElementById('social-linkedin').addEventListener('click', (e) => {
-                e.preventDefault();
-                showNotification("Ouverture de LinkedIn", 'info');
-            });
-        }
-
-        // INITIALISATION
+        // Initialisation
         document.addEventListener('DOMContentLoaded', function() {
-            // Rendre les livres initialement
-            renderBooks(books);
+            console.log('Page chargée');
+            renderBooks();
+            setupEventListeners();
+        });
+
+        // Rendu des livres
+        function renderBooks() {
+            const container = document.getElementById('booksGrid');
+            const loadingEl = document.getElementById('loadingBooks');
+            const emptyEl = document.getElementById('emptyBooks');
+            const loadMoreContainer = document.getElementById('loadMoreContainer');
             
-            // Animation des statistiques
-            const statNumbers = document.querySelectorAll('.stat-number');
-            const statsSection = document.querySelector('.stats');
+            // Montrer le chargement
+            if (loadingEl) loadingEl.style.display = 'block';
+            if (container) container.innerHTML = '';
+            if (emptyEl) emptyEl.style.display = 'none';
+            if (loadMoreContainer) loadMoreContainer.style.display = 'none';
             
-            function animateValue(obj, start, end, duration) {
-                let startTimestamp = null;
-                const step = (timestamp) => {
-                    if (!startTimestamp) startTimestamp = timestamp;
-                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-                    obj.innerHTML = Math.floor(progress * (end - start) + start) + "+";
-                    if (progress < 1) {
-                        window.requestAnimationFrame(step);
+            // Simuler un délai de chargement
+            setTimeout(() => {
+                const booksToShow = filteredBooks.slice(0, currentPage * booksPerPage);
+                
+                if (booksToShow.length === 0) {
+                    if (emptyEl) emptyEl.style.display = 'block';
+                    if (container) container.style.display = 'none';
+                } else {
+                    if (container) {
+                        container.innerHTML = booksToShow.map(book => `
+                            <div class="book-card">
+                                <div class="book-cover">
+                                    <i class="fas fa-book"></i>
+                                </div>
+                                <div class="book-content">
+                                    <h4 class="book-title">${escapeHtml(book.title)}</h4>
+                                    <p class="book-author">${escapeHtml(book.author)}</p>
+                                    <div class="book-meta">
+                                        <span style="background: ${book.copies > 0 ? '#d4edda' : '#f8d7da'}; color: ${book.copies > 0 ? '#155724' : '#721c24'}">
+                                            ${book.copies > 0 ? 'Disponible' : 'Indisponible'} (${book.copies})
+                                        </span>
+                                        <span style="background: #f8f9fa; color: #333; border: 1px solid #ddd;">
+                                            ${book.category}
+                                        </span>
+                                    </div>
+                                    <p style="font-size: 0.9rem; color: #666; margin: 10px 0; line-height: 1.4; min-height: 40px;">
+                                        ${book.description ? escapeHtml(book.description.substring(0, 100)) + '...' : ''}
+                                    </p>
+                                    <div class="book-actions">
+                                        <button class="action-btn btn-view" onclick="viewBookDetails(${book.id})">
+                                            <i class="fas fa-eye"></i> Voir détails
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('');
+                        container.style.display = 'grid';
                     }
-                };
-                window.requestAnimationFrame(step);
+                    
+                    // Montrer "Charger plus" si nécessaire
+                    if (loadMoreContainer && filteredBooks.length > booksToShow.length) {
+                        loadMoreContainer.style.display = 'block';
+                    }
+                }
+                
+                if (loadingEl) loadingEl.style.display = 'none';
+            }, 300);
+        }
+
+        // Écouteurs d'événements
+        function setupEventListeners() {
+            // Recherche
+            const searchInput = document.getElementById('searchBooks');
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    filterBooks(this.value, document.getElementById('filterCategory').value);
+                });
             }
             
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        statNumbers.forEach((stat, index) => {
-                            const targetValue = parseInt(stat.textContent);
-                            animateValue(stat, 0, targetValue, 1500);
-                        });
-                        observer.unobserve(statsSection);
-                    }
+            // Filtre par catégorie
+            const categorySelect = document.getElementById('filterCategory');
+            if (categorySelect) {
+                categorySelect.addEventListener('change', function() {
+                    filterBooks(document.getElementById('searchBooks').value, this.value);
                 });
-            }, { threshold: 0.5 });
+            }
             
-            observer.observe(statsSection);
-            
-            // Recherche
-            const searchBtn = document.getElementById('search-btn');
-            const searchInput = document.getElementById('search-input');
-            
-            searchBtn.addEventListener('click', () => {
-                performSearch(searchInput.value);
-            });
-            
-            searchInput.addEventListener('keypress', (e) => {
-                if (e.key === 'Enter') {
-                    performSearch(searchInput.value);
-                }
-            });
-            
-            // Authentification
-            const loginBtn = document.getElementById('login-btn');
-            const signupBtn = document.getElementById('signup-btn');
-            
-            loginBtn.addEventListener('click', () => {
-                if (appState.currentUser) {
-                    showNotification(`Vous êtes connecté en tant que ${appState.currentUser.name}`, 'info');
-                } else {
-                    showModal('login-modal');
-                }
-            });
-            
-            signupBtn.addEventListener('click', () => {
-                showModal('signup-modal');
-            });
-            
-            // Fermer les modals
-            document.getElementById('close-login').addEventListener('click', () => hideModal('login-modal'));
-            document.getElementById('close-signup').addEventListener('click', () => hideModal('signup-modal'));
-            document.getElementById('close-contact').addEventListener('click', () => hideModal('contact-modal'));
-            
-            // Fermer les modals en cliquant à l'extérieur
-            document.querySelectorAll('.modal').forEach(modal => {
-                modal.addEventListener('click', (e) => {
-                    if (e.target === modal) {
-                        hideModal(modal.id);
-                    }
+            // Charger plus
+            const loadMoreBtn = document.getElementById('btnLoadMore');
+            if (loadMoreBtn) {
+                loadMoreBtn.addEventListener('click', function() {
+                    currentPage++;
+                    renderBooks();
                 });
+            }
+        }
+
+        // Filtrage des livres
+        function filterBooks(searchTerm = '', category = '') {
+            filteredBooks = books.filter(book => {
+                const matchesSearch = !searchTerm || 
+                    book.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    book.author.toLowerCase().includes(searchTerm.toLowerCase());
+                
+                const matchesCategory = !category || book.category === category;
+                
+                return matchesSearch && matchesCategory;
             });
             
-            // Formulaires
-            document.getElementById('login-form').addEventListener('submit', handleLogin);
-            document.getElementById('signup-form').addEventListener('submit', handleSignup);
-            document.getElementById('contact-form').addEventListener('submit', handleContact);
+            currentPage = 1;
+            renderBooks();
+        }
+
+        // Voir les détails d'un livre
+        function viewBookDetails(bookId) {
+            const book = books.find(b => b.id === bookId);
+            if (!book) return;
             
-            // Navigation
-            setupNavigation();
+            document.getElementById('modalBookTitle').textContent = book.title;
+            document.getElementById('modalBookAuthor').textContent = book.author;
+            document.getElementById('modalBookCategory').textContent = book.category;
+            document.getElementById('modalBookStatus').textContent = book.copies > 0 ? `Disponible (${book.copies} exemplaires)` : 'Indisponible';
+            document.getElementById('modalBookDescription').textContent = book.description;
             
-            // Initialisation terminée
-            console.log('Bibliothèque Numérique initialisée avec succès !');
-        });
+            // Configurer les boutons
+            const addToCartBtn = document.getElementById('btnAddToCart');
+            if (addToCartBtn) {
+                addToCartBtn.disabled = book.copies <= 0;
+                addToCartBtn.onclick = function() {
+                    addToCart(bookId);
+                };
+            }
+            
+            openModal('modalBookDetails');
+        }
+
+        // Ajouter au panier
+        function addToCart(bookId) {
+            alert(`Le livre a été ajouté à votre panier d'emprunt!`);
+            closeModal('modalBookDetails');
+        }
+
+        // Fonctions utilitaires
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Animation CSS pour le spinner
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+            
+            .btn-light {
+                background: white;
+                color: #1a365d;
+                border-color: white;
+            }
+            
+            .btn-light:hover {
+                background: #f7fafc;
+                border-color: #f7fafc;
+            }
+        `;
+        document.head.appendChild(style);
     </script>
 </body>
 </html>

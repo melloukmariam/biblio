@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Profil - EMSI Library</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <!-- Logo -->
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+                <div>
+                    <h1>EMSI<span>Library</span></h1>
+                    <p>Mon Profil</p>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+                    <li><a href="index.html#books"><i class="fas fa-book"></i> Livres</a></li>
+                    <li><a href="index.html#loans"><i class="fas fa-exchange-alt"></i> Emprunts</a></li>
+                    <li><a href="#profile" class="active"><i class="fas fa-user"></i> Profil</a></li>
+                </ul>
+            </nav>
+
+            <!-- Back Button -->
+            <div class="user-actions">
+                <a href="index.html" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Retour
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content profile-main">
+        <div class="container">
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <div class="avatar-large">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <button class="avatar-edit">
+                        <i class="fas fa-camera"></i>
+                    </button>
+                </div>
+                
+                <div class="profile-info">
+                    <h2 id="profile-name">Chargement...</h2>
+                    <p class="profile-email" id="profile-email">Chargement...</p>
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <h3 id="stat-books">0</h3>
+                            <p>Livres empruntés</p>
+                        </div>
+                        <div class="stat">
+                            <h3 id="stat-favorites">0</h3>
+                            <p>Favoris</p>
+                        </div>
+                        <div class="stat">
+                            <h3 id="stat-days">0</h3>
+                            <p>Jours de lecture</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-actions">
+                    <button class="btn btn-primary" id="edit-profile">
+                        <i class="fas fa-edit"></i> Modifier le profil
+                    </button>
+                    <button class="btn btn-secondary" id="change-password">
+                        <i class="fas fa-key"></i> Changer mot de passe
+                    </button>
+                </div>
+            </div>
+
+            <!-- Profile Content -->
+            <div class="profile-content">
+                <!-- Left Column -->
+                <div class="profile-left">
+                    <!-- Personal Info Card -->
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-info-circle"></i> Informations Personnelles</h3>
+                            <button class="btn-icon" id="edit-personal">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-item">
+                                <label><i class="fas fa-user"></i> Nom complet</label>
+                                <p id="info-fullname">-</p>
+                            </div>
+                            <div class="info-item">
+                                <label><i class="fas fa-envelope"></i> Email</label>
+                                <p id="info-email">-</p>
+                            </div>
+                            <div class="info-item">
+                                <label><i class="fas fa-calendar"></i> Date d'inscription</label>
+                                <p id="info-joined">-</p>
+                            </div>
+                            <div class="info-item">
+                                <label><i class="fas fa-id-card"></i> Numéro étudiant</label>
+                                <p id="info-student-id">Non renseigné</p>
+                            </div>
+                            <div class="info-item">
+                                <label><i class="fas fa-phone"></i> Téléphone</label>
+                                <p id="info-phone">Non renseigné</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reading Stats Card -->
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-chart-line"></i> Statistiques de Lecture</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <div class="stat-icon primary">
+                                        <i class="fas fa-book"></i>
+                                    </div>
+                                    <div class="stat-content">
+                                        <h4 id="total-read">0</h4>
+                                        <p>Livres lus</p>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon success">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div class="stat-content">
+                                        <h4 id="avg-time">0</h4>
+                                        <p>Heures/semaine</p>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon warning">
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <div class="stat-content">
+                                        <h4 id="avg-rating">0</h4>
+                                        <p>Note moyenne</p>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon info">
+                                        <i class="fas fa-trophy"></i>
+                                    </div>
+                                    <div class="stat-content">
+                                        <h4 id="achievements">0</h4>
+                                        <p>Succès</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="profile-right">
+                    <!-- Current Loans Card -->
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-exchange-alt"></i> Emprunts en Cours</h3>
+                            <a href="index.html#loans" class="btn-link">Voir tout</a>
+                        </div>
+                        <div class="card-body">
+                            <div class="loans-list" id="current-loans">
+                                <!-- Current loans will be loaded here -->
+                                <p class="empty-state">Aucun emprunt en cours</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Favorites Card -->
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-heart"></i> Mes Favoris</h3>
+                            <a href="index.html#favorites" class="btn-link">Voir tout</a>
+                        </div>
+                        <div class="card-body">
+                            <div class="favorites-grid" id="favorites-list">
+                                <!-- Favorites will be loaded here -->
+                                <p class="empty-state">Aucun livre favori</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reading History Card -->
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-history"></i> Historique de Lecture</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="history-list" id="reading-history">
+                                <!-- History will be loaded here -->
+                                <p class="empty-state">Aucun historique</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>© 2025 EMSI Library - Profil Utilisateur</p>
+                <p>Développé par [Votre Nom] - EMSI</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Edit Profile Modal -->
+    <div id="edit-profile-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Modifier le Profil</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="edit-profile-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-firstname">Prénom</label>
+                            <input type="text" id="edit-firstname" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-lastname">Nom</label>
+                            <input type="text" id="edit-lastname" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-email">Email</label>
+                        <input type="email" id="edit-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-phone">Téléphone</label>
+                        <input type="tel" id="edit-phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-student-id">Numéro étudiant</label>
+                        <input type="text" id="edit-student-id">
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary modal-close">Annuler</button>
+                        <button type="submit" class="btn btn-primary">Enregistrer</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="change-password-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-key"></i> Changer le Mot de Passe</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="change-password-form">
+                    <div class="form-group">
+                        <label for="current-password">Mot de passe actuel</label>
+                        <input type="password" id="current-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-password">Nouveau mot de passe</label>
+                        <input type="password" id="new-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-new-password">Confirmer le nouveau mot de passe</label>
+                        <input type="password" id="confirm-new-password" required>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary modal-close">Annuler</button>
+                        <button type="submit" class="btn btn-primary">Changer</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script>
+        // Check authentication
+        const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+        
+        if (!currentUser.id) {
+            window.location.href = 'login.html';
+        }
+
+        // Load user data
+        function loadUserData() {
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const user = users.find(u => u.id === currentUser.id);
+            
+            if (user) {
+                // Update profile header
+                document.getElementById('profile-name').textContent = user.fullName || user.name;
+                document.getElementById('profile-email').textContent = user.email;
+                
+                // Update personal info
+                document.getElementById('info-fullname').textContent = user.fullName || user.name;
+                document.getElementById('info-email').textContent = user.email;
+                document.getElementById('info-joined').textContent = new Date(user.createdAt).toLocaleDateString();
+                document.getElementById('info-student-id').textContent = user.studentId || 'Non renseigné';
+                document.getElementById('info-phone').textContent = user.phone || 'Non renseigné';
+                
+                // Update form fields
+                const nameParts = (user.fullName || user.name).split(' ');
+                document.getElementById('edit-firstname').value = nameParts[0] || '';
+                document.getElementById('edit-lastname').value = nameParts.slice(1).join(' ') || '';
+                document.getElementById('edit-email').value = user.email;
+                document.getElementById('edit-phone').value = user.phone || '';
+                document.getElementById('edit-student-id').value = user.studentId || '';
+                
+                // Update statistics
+                updateUserStats(user);
+            }
+        }
+
+        // Update user statistics
+        function updateUserStats(user) {
+            const loans = JSON.parse(localStorage.getItem('loans') || '[]');
+            const userLoans = loans.filter(loan => loan.userId === user.id);
+            
+            // Books borrowed
+            document.getElementById('stat-books').textContent = userLoans.length;
+            
+            // Favorites count
+            const favorites = user.favorites || [];
+            document.getElementById('stat-favorites').textContent = favorites.length;
+            
+            // Calculate reading days
+            const uniqueDays = new Set(userLoans.map(loan => 
+                new Date(loan.borrowDate).toDateString()
+            )).size;
+            document.getElementById('stat-days').textContent = uniqueDays;
+            
+            // Update other stats
+            document.getElementById('total-read').textContent = userLoans.filter(l => l.status === 'returned').length;
+            document.getElementById('avg-rating').textContent = '4.5';
+            document.getElementById('achievements').textContent = Math.floor(userLoans.length / 5);
+        }
+
+        // Load current loans
+        function loadCurrentLoans() {
+            const loans = JSON.parse(localStorage.getItem('loans') || '[]');
+            const books = JSON.parse(localStorage.getItem('books') || '[]');
+            const userLoans = loans.filter(loan => 
+                loan.userId === currentUser.id && loan.status === 'active'
+            );
+            
+            const container = document.getElementById('current-loans');
+            container.innerHTML = '';
+            
+            if (userLoans.length === 0) {
+                container.innerHTML = '<p class="empty-state">Aucun emprunt en cours</p>';
+                return;
+            }
+            
+            userLoans.forEach(loan => {
+                const book = books.find(b => b.id === loan.bookId);
+                if (book) {
+                    const dueDate = new Date(loan.dueDate);
+                    const today = new Date();
+                    const daysLeft = Math.ceil((dueDate - today) / (1000 * 60 * 60 * 24));
+                    
+                    const loanItem = document.createElement('div');
+                    loanItem.className = 'loan-item';
+                    loanItem.innerHTML = `
+                        <div class="loan-book">
+                            <strong>${book.title}</strong>
+                            <small>${book.author}</small>
+                        </div>
+                        <div class="loan-dates">
+                            <span>À rendre: ${dueDate.toLocaleDateString()}</span>
+                            <span class="days-left ${daysLeft < 3 ? 'warning' : ''}">
+                                ${daysLeft} jour(s) restant(s)
+                            </span>
+                        </div>
+                    `;
+                    container.appendChild(loanItem);
+                }
+            });
+        }
+
+        // Load favorites
+        function loadFavorites() {
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const books = JSON.parse(localStorage.getItem('books') || '[]');
+            const user = users.find(u => u.id === currentUser.id);
+            
+            const container = document.getElementById('favorites-list');
+            container.innerHTML = '';
+            
+            if (!user || !user.favorites || user.favorites.length === 0) {
+                container.innerHTML = '<p class="empty-state">Aucun livre favori</p>';
+                return;
+            }
+            
+            user.favorites.forEach(bookId => {
+                const book = books.find(b => b.id === bookId);
+                if (book) {
+                    const favoriteItem = document.createElement('div');
+                    favoriteItem.className = 'favorite-item';
+                    favoriteItem.innerHTML = `
+                        <div class="favorite-cover">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="favorite-info">
+                            <strong>${book.title}</strong>
+                            <small>${book.author}</small>
+                        </div>
+                    `;
+                    container.appendChild(favoriteItem);
+                }
+            });
+        }
+
+        // Load reading history
+        function loadReadingHistory() {
+            const loans = JSON.parse(localStorage.getItem('loans') || '[]');
+            const books = JSON.parse(localStorage.getItem('books') || '[]');
+            const userLoans = loans.filter(loan => 
+                loan.userId === currentUser.id && loan.status === 'returned'
+            );
+            
+            const container = document.getElementById('reading-history');
+            container.innerHTML = '';
+            
+            if (userLoans.length === 0) {
+                container.innerHTML = '<p class="empty-state">Aucun historique</p>';
+                return;
+            }
+            
+            // Show last 5 returned loans
+            userLoans.slice(-5).reverse().forEach(loan => {
+                const book = books.find(b => b.id === loan.bookId);
+                if (book) {
+                    const historyItem = document.createElement('div');
+                    historyItem.className = 'history-item';
+                    historyItem.innerHTML = `
+                        <div class="history-date">
+                            ${new Date(loan.returnDate).toLocaleDateString()}
+                        </div>
+                        <div class="history-book">
+                            <strong>${book.title}</strong>
+                            <small>${book.author}</small>
+                        </div>
+                    `;
+                    container.appendChild(historyItem);
+                }
+            });
+        }
+
+        // Edit profile form
+        document.getElementById('edit-profile-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const firstName = document.getElementById('edit-firstname').value;
+            const lastName = document.getElementById('edit-lastname').value;
+            const email = document.getElementById('edit-email').value;
+            const phone = document.getElementById('edit-phone').value;
+            const studentId = document.getElementById('edit-student-id').value;
+            
+            // Update user data
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            
+            if (userIndex !== -1) {
+                users[userIndex].firstName = firstName;
+                users[userIndex].lastName = lastName;
+                users[userIndex].fullName = `${firstName} ${lastName}`;
+                users[userIndex].email = email;
+                users[userIndex].phone = phone;
+                users[userIndex].studentId = studentId;
+                
+                // Update current user
+                currentUser.name = users[userIndex].fullName;
+                currentUser.email = email;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                // Save updated users
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                // Reload data
+                loadUserData();
+                
+                // Close modal and show success
+                document.querySelector('#edit-profile-modal .modal-close').click();
+                showToast('Profil mis à jour avec succès!', 'success');
+            }
+        });
+
+        // Change password form
+        document.getElementById('change-password-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const currentPassword = document.getElementById('current-password').value;
+            const newPassword = document.getElementById('new-password').value;
+            const confirmPassword = document.getElementById('confirm-new-password').value;
+            
+            if (newPassword !== confirmPassword) {
+                showToast('Les nouveaux mots de passe ne correspondent pas', 'error');
+                return;
+            }
+            
+            if (newPassword.length < 6) {
+                showToast('Le mot de passe doit contenir au moins 6 caractères', 'error');
+                return;
+            }
+            
+            // Update password
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            
+            if (userIndex !== -1) {
+                // In a real app, you would verify current password first
+                users[userIndex].password = newPassword;
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                // Close modal and show success
+                document.querySelector('#change-password-modal .modal-close').click();
+                showToast('Mot de passe changé avec succès!', 'success');
+                this.reset();
+            }
+        });
+
+        // Modal handling
+        document.querySelectorAll('.modal-close').forEach(button => {
+            button.addEventListener('click', function() {
+                this.closest('.modal').classList.add('hidden');
+            });
+        });
+
+        document.getElementById('edit-profile').addEventListener('click', function() {
+            document.getElementById('edit-profile-modal').classList.remove('hidden');
+        });
+
+        document.getElementById('change-password').addEventListener('click', function() {
+            document.getElementById('change-password-modal').classList.remove('hidden');
+        });
+
+        // Show toast function
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.innerHTML = `
+                <div class="toast-icon">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                </div>
+                <div class="toast-message">${message}</div>
+                <button class="toast-close">&times;</button>
+            `;
+            
+            const container = document.getElementById('toast-container');
+            container.appendChild(toast);
+            
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+            
+            toast.querySelector('.toast-close').addEventListener('click', () => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            });
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserData();
+            loadCurrentLoans();
+            loadFavorites();
+            loadReadingHistory();
+        });
+    </script>
+</body>
+</html>

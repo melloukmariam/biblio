@@ -3,62 +3,777 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Administration - Bibliothèque</title>
+    <title>Administration - Bibliothèque EMSI</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
     <link rel="stylesheet" href="styles/admin.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="admin-layout">
-        <!-- Sidebar -->
-        <aside class="admin-sidebar">
-            <div class="sidebar-header">
-                <h2><i class="fas fa-cogs"></i> Administration</h2>
+    <!-- Header -->
+    <header class="header admin-header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo -->
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <div>
+                        <h1>Admin<span>EMSI</span></h1>
+                        <p>Panneau d'administration</p>
+                    </div>
+                </div>
+
+                <!-- Admin Navigation -->
+                <nav class="nav">
+                    <a href="admin.html" class="nav-link active"><i class="fas fa-tachometer-alt"></i> Tableau de bord</a>
+                    <a href="#users" class="nav-link"><i class="fas fa-users"></i> Utilisateurs</a>
+                    <a href="#books" class="nav-link"><i class="fas fa-book"></i> Livres</a>
+                    <a href="#loans" class="nav-link"><i class="fas fa-exchange-alt"></i> Emprunts</a>
+                    <a href="#reports" class="nav-link"><i class="fas fa-chart-bar"></i> Rapports</a>
+                    <a href="#settings" class="nav-link"><i class="fas fa-cog"></i> Paramètres</a>
+                </nav>
+
+                <!-- User Menu -->
+                <div class="user-menu">
+                    <div class="admin-badge">
+                        <i class="fas fa-crown"></i>
+                        <span>Administrateur</span>
+                    </div>
+                    <div class="user-dropdown">
+                        <button class="user-btn">
+                            <div class="avatar">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <span id="admin-name">Chargement...</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a href="profile.html"><i class="fas fa-user"></i> Mon Profil</a>
+                            <a href="index.html"><i class="fas fa-home"></i> Accueil public</a>
+                            <a href="#"><i class="fas fa-bell"></i> Notifications</a>
+                            <div class="divider"></div>
+                            <a href="login.html" class="logout"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="sidebar-menu">
-                <div class="menu-item active" data-section="dashboard">
-                    <i class="fas fa-tachometer-alt"></i> Tableau de bord
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main admin-main">
+        <div class="container">
+            <!-- Admin Dashboard Header -->
+            <div class="admin-dashboard-header">
+                <h2><i class="fas fa-shield-alt"></i> Tableau de Bord Administrateur</h2>
+                <div class="admin-actions">
+                    <button class="btn btn-danger" id="clear-cache">
+                        <i class="fas fa-trash"></i> Vider le cache
+                    </button>
+                    <button class="btn btn-warning" id="backup-data">
+                        <i class="fas fa-download"></i> Sauvegarder
+                    </button>
+                    <button class="btn btn-success" id="refresh-data">
+                        <i class="fas fa-sync-alt"></i> Actualiser
+                    </button>
                 </div>
-                <div class="menu-item" data-section="books">
-                    <i class="fas fa-book"></i> Gestion des livres
-                </div>
-                <div class="menu-item" data-section="users">
-                    <i class="fas fa-users"></i> Utilisateurs
-                </div>
-                <div class="menu-item" data-section="loans">
-                    <i class="fas fa-exchange-alt"></i> Emprunts
-                </div>
-                <a href="index.html" class="menu-item">
-                    <i class="fas fa-sign-out-alt"></i> Retour à l'accueil
-                </a>
             </div>
-        </aside>
 
-        <!-- Contenu principal -->
-        <main class="admin-content">
-            <!-- Tableau de bord -->
-            <section id="dashboard" class="admin-section">
-                <!-- Rempli par JavaScript -->
-            </section>
+            <!-- Admin Stats Cards -->
+            <div class="admin-stats-grid">
+                <div class="admin-stat-card critical">
+                    <div class="stat-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="late-returns">0</h3>
+                        <p>Retards en attente</p>
+                        <a href="#" class="stat-link">Voir détails →</a>
+                    </div>
+                </div>
 
-            <!-- Gestion des livres -->
-            <section id="books" class="admin-section" style="display:none;">
-                <!-- Rempli par JavaScript -->
-            </section>
+                <div class="admin-stat-card warning">
+                    <div class="stat-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="low-stock">0</h3>
+                        <p>Livres en rupture</p>
+                        <a href="#" class="stat-link">Réapprovisionner →</a>
+                    </div>
+                </div>
 
-            <!-- Gestion des utilisateurs -->
-            <section id="users" class="admin-section" style="display:none;">
-                <h2>Gestion des utilisateurs</h2>
-                <p>Cette section sera implémentée prochainement.</p>
-            </section>
+                <div class="admin-stat-card info">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="pending-users">0</h3>
+                        <p>Comptes en attente</p>
+                        <a href="#" class="stat-link">Approuver →</a>
+                    </div>
+                </div>
 
-            <!-- Gestion des emprunts -->
-            <section id="loans" class="admin-section" style="display:none;">
-                <h2>Gestion des emprunts</h2>
-                <p>Cette section sera implémentée prochainement.</p>
-            </section>
-        </main>
+                <div class="admin-stat-card success">
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="today-loans">0</h3>
+                        <p>Emprunts aujourd'hui</p>
+                        <span class="stat-trend up">+15%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Admin Actions -->
+            <div class="quick-admin-actions">
+                <h3><i class="fas fa-bolt"></i> Actions Rapides</h3>
+                <div class="actions-grid">
+                    <button class="admin-action-btn" id="add-admin">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Ajouter un admin</span>
+                    </button>
+                    <button class="admin-action-btn" id="bulk-import">
+                        <i class="fas fa-file-import"></i>
+                        <span>Import CSV</span>
+                    </button>
+                    <button class="admin-action-btn" id="send-notifications">
+                        <i class="fas fa-bullhorn"></i>
+                        <span>Notifications</span>
+                    </button>
+                    <button class="admin-action-btn" id="system-check">
+                        <i class="fas fa-stethoscope"></i>
+                        <span>Vérifier système</span>
+                    </button>
+                    <button class="admin-action-btn" id="generate-reports">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>Générer rapports</span>
+                    </button>
+                    <button class="admin-action-btn" id="manage-backups">
+                        <i class="fas fa-database"></i>
+                        <span>Sauvegardes</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Admin Sections -->
+            <div class="admin-sections">
+                <!-- Users Management -->
+                <section id="users" class="admin-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-users"></i> Gestion des Utilisateurs</h3>
+                        <div class="section-tools">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" placeholder="Rechercher un utilisateur..." id="user-search">
+                            </div>
+                            <button class="btn btn-primary" id="add-user-btn">
+                                <i class="fas fa-user-plus"></i> Ajouter
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <div class="table-filters">
+                            <div class="filter-tabs">
+                                <button class="filter-tab active" data-filter="all">Tous (0)</button>
+                                <button class="filter-tab" data-filter="students">Étudiants (0)</button>
+                                <button class="filter-tab" data-filter="teachers">Enseignants (0)</button>
+                                <button class="filter-tab" data-filter="admins">Administrateurs (0)</button>
+                                <button class="filter-tab" data-filter="pending">En attente (0)</button>
+                            </div>
+                            <div class="export-options">
+                                <button class="btn-icon">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="btn-icon">
+                                    <i class="fas fa-print"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <table class="admin-table" id="users-table">
+                            <thead>
+                                <tr>
+                                    <th><input type="checkbox" id="select-all-users"></th>
+                                    <th>ID</th>
+                                    <th>Nom complet</th>
+                                    <th>Email</th>
+                                    <th>Rôle</th>
+                                    <th>Date d'inscription</th>
+                                    <th>Statut</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Users loaded by JavaScript -->
+                            </tbody>
+                        </table>
+
+                        <div class="table-footer">
+                            <div class="bulk-actions">
+                                <select id="bulk-action">
+                                    <option value="">Actions groupées</option>
+                                    <option value="activate">Activer</option>
+                                    <option value="deactivate">Désactiver</option>
+                                    <option value="delete">Supprimer</option>
+                                    <option value="export">Exporter</option>
+                                </select>
+                                <button class="btn btn-secondary" id="apply-bulk">Appliquer</button>
+                            </div>
+                            <div class="pagination">
+                                <span class="pagination-info">0 utilisateurs</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Books Management -->
+                <section id="books" class="admin-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-book"></i> Gestion des Livres</h3>
+                        <div class="section-tools">
+                            <button class="btn btn-success" id="add-book-admin">
+                                <i class="fas fa-plus"></i> Ajouter un livre
+                            </button>
+                            <button class="btn btn-warning" id="bulk-edit-books">
+                                <i class="fas fa-edit"></i> Édition groupée
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="books-management">
+                        <div class="books-stats">
+                            <div class="stat-box">
+                                <h4>Total livres</h4>
+                                <h2 id="total-books-admin">0</h2>
+                            </div>
+                            <div class="stat-box">
+                                <h4>Disponibles</h4>
+                                <h2 id="available-books-admin">0</h2>
+                            </div>
+                            <div class="stat-box">
+                                <h4>Catégories</h4>
+                                <h2 id="total-categories">0</h2>
+                            </div>
+                            <div class="stat-box">
+                                <h4>Popularité</h4>
+                                <div class="popularity">
+                                    <i class="fas fa-fire"></i>
+                                    <span id="popularity-rate">0%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="books-actions">
+                            <div class="action-group">
+                                <h4><i class="fas fa-filter"></i> Filtres avancés</h4>
+                                <div class="filters-grid">
+                                    <select id="category-filter">
+                                        <option value="">Toutes catégories</option>
+                                    </select>
+                                    <select id="status-filter">
+                                        <option value="">Tous statuts</option>
+                                        <option value="available">Disponible</option>
+                                        <option value="borrowed">Emprunté</option>
+                                        <option value="reserved">Réservé</option>
+                                        <option value="damaged">Endommagé</option>
+                                    </select>
+                                    <input type="number" placeholder="Année min" id="year-min">
+                                    <input type="number" placeholder="Année max" id="year-max">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- System Monitoring -->
+                <section id="monitoring" class="admin-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-desktop"></i> Monitoring Système</h3>
+                        <div class="system-status">
+                            <span class="status-indicator online"></span>
+                            <span>Système en ligne</span>
+                        </div>
+                    </div>
+
+                    <div class="monitoring-grid">
+                        <div class="monitoring-card">
+                            <h4><i class="fas fa-database"></i> Stockage</h4>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 65%"></div>
+                            </div>
+                            <p>65% utilisé (650MB / 1GB)</p>
+                        </div>
+                        <div class="monitoring-card">
+                            <h4><i class="fas fa-memory"></i> Performance</h4>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 45%"></div>
+                            </div>
+                            <p>45% CPU - 320MB RAM</p>
+                        </div>
+                        <div class="monitoring-card">
+                            <h4><i class="fas fa-users"></i> Sessions actives</h4>
+                            <h2 id="active-sessions">0</h2>
+                            <p>Utilisateurs connectés</p>
+                        </div>
+                        <div class="monitoring-card">
+                            <h4><i class="fas fa-clock"></i> Uptime</h4>
+                            <h2 id="system-uptime">99.8%</h2>
+                            <p>30 jours sans incident</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Recent Activity Log -->
+                <section id="activity" class="admin-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-history"></i> Journal d'activités</h3>
+                        <button class="btn btn-secondary" id="clear-logs">
+                            <i class="fas fa-trash"></i> Effacer le journal
+                        </button>
+                    </div>
+
+                    <div class="activity-log" id="activity-log">
+                        <!-- Activity logs loaded by JavaScript -->
+                        <div class="log-empty">
+                            <i class="fas fa-clipboard-list"></i>
+                            <p>Aucune activité récente</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer admin-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="system-info">
+                    <p><i class="fas fa-server"></i> Version: 2.5.1 | Dernière mise à jour: 2025-01-15</p>
+                    <p><i class="fas fa-code"></i> Développé par l'équipe EMSI - Tous droits réservés</p>
+                </div>
+                <div class="admin-links">
+                    <a href="#"><i class="fas fa-life-ring"></i> Support technique</a>
+                    <a href="#"><i class="fas fa-file-contract"></i> Journal des modifications</a>
+                    <a href="#"><i class="fas fa-shield-alt"></i> Sécurité</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Admin Modals -->
+    <div class="modal admin-modal" id="add-user-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-plus"></i> Ajouter un Utilisateur</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="add-user-form">
+                    <div class="form-tabs">
+                        <button type="button" class="form-tab active" data-tab="basic">Informations de base</button>
+                        <button type="button" class="form-tab" data-tab="role">Rôle et permissions</button>
+                        <button type="button" class="form-tab" data-tab="settings">Paramètres</button>
+                    </div>
+
+                    <div class="tab-content active" data-tab="basic">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="new-user-firstname">Prénom *</label>
+                                <input type="text" id="new-user-firstname" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="new-user-lastname">Nom *</label>
+                                <input type="text" id="new-user-lastname" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-user-email">Email *</label>
+                            <input type="email" id="new-user-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-user-password">Mot de passe *</label>
+                            <input type="password" id="new-user-password" required>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-tab="role">
+                        <div class="form-group">
+                            <label for="user-role">Rôle *</label>
+                            <select id="user-role" required>
+                                <option value="student">Étudiant</option>
+                                <option value="teacher">Enseignant</option>
+                                <option value="librarian">Bibliothécaire</option>
+                                <option value="admin">Administrateur</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Permissions</label>
+                            <div class="permissions-grid">
+                                <label class="checkbox">
+                                    <input type="checkbox" name="permissions" value="borrow" checked>
+                                    <span>Emprunter des livres</span>
+                                </label>
+                                <label class="checkbox">
+                                    <input type="checkbox" name="permissions" value="reserve">
+                                    <span>Réserver des livres</span>
+                                </label>
+                                <label class="checkbox">
+                                    <input type="checkbox" name="permissions" value="extend">
+                                    <span>Prolonger les emprunts</span>
+                                </label>
+                                <label class="checkbox">
+                                    <input type="checkbox" name="permissions" value="manage_books">
+                                    <span>Gérer les livres</span>
+                                </label>
+                                <label class="checkbox">
+                                    <input type="checkbox" name="permissions" value="manage_users">
+                                    <span>Gérer les utilisateurs</span>
+                                </label>
+                                <label class="checkbox">
+                                    <input type="checkbox" name="permissions" value="view_reports">
+                                    <span>Voir les rapports</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary modal-close">Annuler</button>
+                <button class="btn btn-primary" id="save-user">Créer l'utilisateur</button>
+            </div>
+        </div>
     </div>
 
-    <script type="module" src="scripts/admin.js"></script>
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script>
+        // Check admin authentication
+        const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+        
+        if (!currentUser.id || currentUser.role !== 'admin') {
+            window.location.href = 'login.html';
+        }
+
+        // Load admin data
+        function loadAdminData() {
+            // Load admin name
+            document.getElementById('admin-name').textContent = currentUser.name || 'Administrateur';
+            
+            // Load users data
+            loadUsersData();
+            
+            // Load books data
+            loadBooksData();
+            
+            // Load system stats
+            loadSystemStats();
+            
+            // Load activity log
+            loadActivityLog();
+        }
+
+        // Load users data
+        function loadUsersData() {
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const demoUsers = [
+                { id: 1, firstName: 'Admin', lastName: 'System', email: 'admin@emsi.ma', role: 'admin', status: 'active', createdAt: '2024-01-01' },
+                { id: 2, firstName: 'Étudiant', lastName: 'Demo', email: 'etudiant@emsi.ma', role: 'student', status: 'active', createdAt: '2024-02-15' }
+            ];
+            
+            const allUsers = [...demoUsers, ...users];
+            
+            // Update counts in filter tabs
+            const students = allUsers.filter(u => u.role === 'student').length;
+            const teachers = allUsers.filter(u => u.role === 'teacher').length;
+            const admins = allUsers.filter(u => u.role === 'admin').length;
+            const pending = allUsers.filter(u => u.status === 'pending').length;
+            
+            document.querySelector('[data-filter="all"]').textContent = `Tous (${allUsers.length})`;
+            document.querySelector('[data-filter="students"]').textContent = `Étudiants (${students})`;
+            document.querySelector('[data-filter="teachers"]').textContent = `Enseignants (${teachers})`;
+            document.querySelector('[data-filter="admins"]').textContent = `Administrateurs (${admins})`;
+            document.querySelector('[data-filter="pending"]').textContent = `En attente (${pending})`;
+            
+            // Update admin stats
+            document.getElementById('pending-users').textContent = pending;
+            
+            // Populate users table
+            const tbody = document.querySelector('#users-table tbody');
+            tbody.innerHTML = '';
+            
+            allUsers.forEach(user => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><input type="checkbox" class="user-checkbox" value="${user.id}"></td>
+                    <td>${user.id}</td>
+                    <td>${user.firstName} ${user.lastName}</td>
+                    <td>${user.email}</td>
+                    <td><span class="role-badge ${user.role}">${user.role}</span></td>
+                    <td>${new Date(user.createdAt).toLocaleDateString()}</td>
+                    <td><span class="status-badge ${user.status || 'active'}">${user.status || 'active'}</span></td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-icon edit-user" data-id="${user.id}">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-icon delete-user" data-id="${user.id}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+            // Update pagination info
+            document.querySelector('.pagination-info').textContent = `${allUsers.length} utilisateurs`;
+        }
+
+        // Load books data
+        function loadBooksData() {
+            const books = JSON.parse(localStorage.getItem('books') || '[]');
+            const loans = JSON.parse(localStorage.getItem('loans') || '[]');
+            
+            const totalBooks = books.length;
+            const availableBooks = books.filter(book => {
+                const activeLoans = loans.filter(loan => loan.bookId === book.id && loan.status === 'active');
+                return activeLoans.length === 0;
+            }).length;
+            
+            const categories = [...new Set(books.map(book => book.category))].length;
+            
+            document.getElementById('total-books-admin').textContent = totalBooks;
+            document.getElementById('available-books-admin').textContent = availableBooks;
+            document.getElementById('total-categories').textContent = categories;
+            
+            // Update admin stats
+            const today = new Date().toDateString();
+            const todayLoans = loans.filter(loan => 
+                new Date(loan.borrowDate).toDateString() === today
+            ).length;
+            
+            document.getElementById('today-loans').textContent = todayLoans;
+        }
+
+        // Load system stats
+        function loadSystemStats() {
+            const loans = JSON.parse(localStorage.getItem('loans') || '[]');
+            const today = new Date();
+            
+            // Calculate late returns
+            const lateReturns = loans.filter(loan => {
+                if (loan.status !== 'active') return false;
+                const dueDate = new Date(loan.dueDate);
+                return dueDate < today;
+            }).length;
+            
+            // Calculate low stock (books with only 1 copy available)
+            const books = JSON.parse(localStorage.getItem('books') || '[]');
+            const lowStock = books.filter(book => {
+                const activeLoans = loans.filter(loan => loan.bookId === book.id && loan.status === 'active');
+                return book.copies - activeLoans.length <= 1;
+            }).length;
+            
+            document.getElementById('late-returns').textContent = lateReturns;
+            document.getElementById('low-stock').textContent = lowStock;
+            
+            // Update active sessions
+            const activeSessions = Math.floor(Math.random() * 50) + 10;
+            document.getElementById('active-sessions').textContent = activeSessions;
+        }
+
+        // Load activity log
+        function loadActivityLog() {
+            const log = JSON.parse(localStorage.getItem('adminLog') || '[]');
+            const container = document.getElementById('activity-log');
+            
+            if (log.length === 0) {
+                container.innerHTML = `
+                    <div class="log-empty">
+                        <i class="fas fa-clipboard-list"></i>
+                        <p>Aucune activité récente</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = '';
+            log.slice(-10).reverse().forEach(entry => {
+                const logItem = document.createElement('div');
+                logItem.className = 'log-item';
+                logItem.innerHTML = `
+                    <div class="log-icon">
+                        <i class="fas fa-${entry.icon || 'info-circle'} ${entry.type || 'info'}"></i>
+                    </div>
+                    <div class="log-content">
+                        <div class="log-message">${entry.message}</div>
+                        <div class="log-meta">
+                            <span class="log-user">${entry.user}</span>
+                            <span class="log-time">${new Date(entry.timestamp).toLocaleString()}</span>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(logItem);
+            });
+        }
+
+        // Add activity log entry
+        function addLogEntry(message, type = 'info', icon = 'info-circle') {
+            const log = JSON.parse(localStorage.getItem('adminLog') || '[]');
+            
+            log.push({
+                id: Date.now(),
+                message: message,
+                type: type,
+                icon: icon,
+                user: currentUser.name,
+                timestamp: new Date().toISOString()
+            });
+            
+            // Keep only last 100 entries
+            if (log.length > 100) {
+                log.splice(0, log.length - 100);
+            }
+            
+            localStorage.setItem('adminLog', JSON.stringify(log));
+            loadActivityLog();
+        }
+
+        // Quick admin actions
+        document.getElementById('clear-cache').addEventListener('click', function() {
+            if (confirm('Voulez-vous vraiment vider le cache ?')) {
+                localStorage.removeItem('books');
+                localStorage.removeItem('loans');
+                addLogEntry('Cache vidé manuellement', 'warning', 'trash');
+                showToast('Cache vidé avec succès', 'success');
+                loadAdminData();
+            }
+        });
+
+        document.getElementById('backup-data').addEventListener('click', function() {
+            const data = {
+                users: JSON.parse(localStorage.getItem('users') || '[]'),
+                books: JSON.parse(localStorage.getItem('books') || '[]'),
+                loans: JSON.parse(localStorage.getItem('loans') || '[]'),
+                timestamp: new Date().toISOString()
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `backup-emsi-library-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            addLogEntry('Sauvegarde des données effectuée', 'success', 'download');
+            showToast('Sauvegarde téléchargée', 'success');
+        });
+
+        document.getElementById('refresh-data').addEventListener('click', function() {
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            setTimeout(() => {
+                loadAdminData();
+                this.innerHTML = '<i class="fas fa-sync-alt"></i> Actualiser';
+                addLogEntry('Données actualisées manuellement', 'info', 'sync-alt');
+                showToast('Données actualisées', 'info');
+            }, 500);
+        });
+
+        // User management
+        document.getElementById('add-user-btn').addEventListener('click', function() {
+            document.getElementById('add-user-modal').classList.add('active');
+        });
+
+        document.getElementById('save-user').addEventListener('click', function() {
+            const firstName = document.getElementById('new-user-firstname').value;
+            const lastName = document.getElementById('new-user-lastname').value;
+            const email = document.getElementById('new-user-email').value;
+            const password = document.getElementById('new-user-password').value;
+            const role = document.getElementById('user-role').value;
+            
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            const newUser = {
+                id: Date.now(),
+                firstName: firstName,
+                lastName: lastName,
+                email: email,
+                password: password,
+                role: role,
+                status: 'active',
+                createdAt: new Date().toISOString()
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            addLogEntry(`Nouvel utilisateur créé: ${firstName} ${lastName} (${role})`, 'success', 'user-plus');
+            showToast('Utilisateur créé avec succès', 'success');
+            
+            document.getElementById('add-user-modal').classList.remove('active');
+            loadUsersData();
+        });
+
+        // Clear logs
+        document.getElementById('clear-logs').addEventListener('click', function() {
+            if (confirm('Voulez-vous vraiment effacer le journal d\'activités ?')) {
+                localStorage.removeItem('adminLog');
+                loadActivityLog();
+                addLogEntry('Journal d\'activités effacé', 'warning', 'trash');
+                showToast('Journal effacé', 'info');
+            }
+        });
+
+        // Modal handling
+        document.querySelectorAll('.modal-close').forEach(button => {
+            button.addEventListener('click', function() {
+                this.closest('.modal').classList.remove('active');
+            });
+        });
+
+        // Show toast function
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.innerHTML = `
+                <div class="toast-icon">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                </div>
+                <div class="toast-message">${message}</div>
+                <button class="toast-close">&times;</button>
+            `;
+            
+            const container = document.getElementById('toast-container');
+            container.appendChild(toast);
+            
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+            
+            toast.querySelector('.toast-close').addEventListener('click', () => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            });
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAdminData();
+            addLogEntry('Session administrateur démarrée', 'info', 'sign-in-alt');
+        });
+    </script>
 </body>
 </html>
